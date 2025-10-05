@@ -56,6 +56,9 @@ Set to 0 if you prefer horizontal split for diff windows:
 
     let g:lh_vert_diff = 0
 
+Silence the echomessages, errors will still be shown:
+    
+    let g:lh_silence_messages = 1
 
 
 #### Autobackup

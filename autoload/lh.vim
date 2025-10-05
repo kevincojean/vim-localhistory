@@ -286,7 +286,9 @@ fun! s:do_backup(bkname) abort
     let cmd = has('win32') ? 'copy' : 'cp'
     silent exe '!'.cmd shellescape(resolve(expand("%:p"))) shellescape(a:bkname)
     redraw!
-    echom "Created" a:bkname
+    if !get(g:, 'lh_silence_messages', 1)
+        echom 'Created ' . a:bkname
+    endif
 endfun
 
 
@@ -295,7 +297,9 @@ fun! s:msg(txt, ...)
     if a:0
         echoerr '[local-history]' a:txt
     else
-        echo '[local-history]' a:txt
+        if !get(g:, 'lh_silence_messages', 1)
+            echo '[local-history]' a:txt
+        endif
     endif
 endfun
 
