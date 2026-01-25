@@ -193,7 +193,7 @@ fun! lh#auto_backup() abort
     if !s:valid_file() || !executable('stat') | return | endif
     if getfsize(resolve(expand("%:p"))) > g:lh_autobackup_size | return | endif
 
-    let now      = system('date +%s')
+    let now      = localtime()
     let recent   = 0
     let files    = s:get_files()
     let basename = expand("%:t")
@@ -204,7 +204,7 @@ fun! lh#auto_backup() abort
 
     " find the last time of modification for matching backup files
     for f in files
-        let last_mod = system('stat -c %Y '.fnameescape(f))
+        let last_mod = getftime(f)
         if last_mod > recent
             let recent = last_mod
         endif
