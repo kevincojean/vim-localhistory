@@ -1,4 +1,4 @@
-*localhistory.txt*  localhistory     Version 0.2.0    Last change: 10 May 2020
+*localhistory.txt*  localhistory     Version 0.2.1    Last change: 25 Jan 2026
 
 LOCAL HISTORY - TABLE OF CONTENTS                           *localhistory-toc*
 ==============================================================================
